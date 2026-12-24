@@ -11,6 +11,11 @@ Hub's data.
 `index.html` at the root is the Heat Map: the map (pins, heat, states), the leaderboards, the deal list, the deal panel
 and Settings, in the Hub's look. People sign in with their company Google account.
 
+Buttons, dropdowns, menus, fields, windows and messages use the Hub's glass controls: `app-kit/tokens.css`,
+`app-kit/glass.css` and `app-kit/glass.js` are exact copies of `docs/app-kit/` in RemyTCHB/HUB (see its `docs/GLASS-UI.md`).
+Don't edit them here: change them in the Hub, then copy them over. The page's own fit-up rules sit at the end of its
+`<style>` and only place controls or keep the app's own states (a changed field, a phone-only menu item).
+
 - **Everyone at totalchb.com and kpidriver.com** can view it.
 - **Only Remy, Monz and Jan** can edit, add and delete deals, fix review flags, and change the Settings lists.
   Everyone else sees it read-only, and the server enforces the same rule.
