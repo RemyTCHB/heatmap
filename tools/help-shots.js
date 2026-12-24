@@ -47,7 +47,7 @@ const me = role => ({ name: role === 'viewer' ? 'Sam Viewer' : 'Remy Owner', ema
 // ---------- a local server for the page, with the API stood in for ----------
 const server = http.createServer((req, res) => { const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]) === '/' ? 'index.html' : decodeURIComponent(req.url.split('?')[0]));
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.statusCode = 404; return res.end(); }
-  res.setHeader('Content-Type', { '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.js': 'text/javascript' }[path.extname(f)] || 'application/octet-stream'); fs.createReadStream(f).pipe(res); });
+  res.setHeader('Content-Type', { '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.js': 'text/javascript', '.css': 'text/css' }[path.extname(f)] || 'application/octet-stream'); fs.createReadStream(f).pipe(res); });
 const FB = "window.firebase={initializeApp:()=>({}),auth:Object.assign(()=>window.__auth,{GoogleAuthProvider:function(){this.setCustomParameters=()=>{}}})};window.__auth={currentUser:{getIdToken:async()=>'t'},onAuthStateChanged:f=>setTimeout(()=>f(window.__auth.currentUser),30),signOut:async()=>{},signInWithPopup:async()=>{}};";
 
 async function open(browser, url, role, opts) {
